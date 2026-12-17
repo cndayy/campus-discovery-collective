@@ -10,7 +10,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { formatDate } from "@/lib/event-rules";
 
 const description =
-  "Temukan seminar, workshop, lomba, organisasi, dan kegiatan kampus yang cocok dengan minatmu di EventMatch.";
+  "Temukan seminar, workshop, lomba, organisasi, dan kegiatan kampus di Makassar yang cocok dengan minatmu di EventMatch.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,7 +71,7 @@ function Index() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-highlight px-3.5 py-1 text-xs font-bold text-highlight-foreground">
               <Sparkles className="size-3.5" aria-hidden="true" />
-              Untuk mahasiswa yang nggak mau ketinggalan
+              Untuk mahasiswa Makassar yang nggak mau ketinggalan
             </span>
             <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
               Kegiatan kampus yang{" "}
@@ -85,7 +85,7 @@ function Index() {
               sama minatmu.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Seminar, workshop, lomba, organisasi, dan kegiatan kampus dalam satu tempat. Pilih
+              Seminar, workshop, lomba, organisasi, dan kegiatan kampus di Makassar dalam satu tempat. Pilih
               minatmu, biar EventMatch yang mencarikan.
             </p>
 

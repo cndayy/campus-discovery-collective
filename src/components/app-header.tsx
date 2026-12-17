@@ -92,7 +92,7 @@ export function AppFooter() {
     <footer className="mt-20 border-t border-border bg-secondary/60">
       <div className="container-page flex flex-col gap-3 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <Logo />
-        <p>Satu tempat untuk seminar, workshop, lomba, organisasi, dan kegiatan kampus.</p>
+        <p>Satu tempat untuk seminar, workshop, lomba, organisasi, dan kegiatan kampus di Makassar.</p>
       </div>
     </footer>
   );

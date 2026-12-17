@@ -19,7 +19,7 @@ import {
 } from "@/data/mock";
 import { registrationStatus, todayISO } from "@/lib/event-rules";
 
-const STORAGE_KEY = "eventmatch:v1";
+const STORAGE_KEY = "eventmatch:v2";
 
 interface PersistedState {
   currentUserId: string | null;

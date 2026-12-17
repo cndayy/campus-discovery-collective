@@ -165,7 +165,7 @@ export function EventFormDialog({ open, onOpenChange, event, registered, onSubmi
 
           <div className="space-y-1.5">
             <Label htmlFor="ev-time">Waktu</Label>
-            <Input id="ev-time" placeholder="09.00 – 12.00 WIB" value={form.time} onChange={(e) => set("time", e.target.value)} {...aria("time")} />
+            <Input id="ev-time" placeholder="09.00 – 12.00 WITA" value={form.time} onChange={(e) => set("time", e.target.value)} {...aria("time")} />
             {err("time")}
           </div>
 
