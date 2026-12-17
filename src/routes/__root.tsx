@@ -87,6 +87,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "EventMatch — Temukan kegiatan kampus sesuai minatmu" },
       { name: "description", content: "EventMatch membantu mahasiswa menemukan seminar, workshop, lomba, organisasi, dan kegiatan kampus yang sesuai minat." },
       { name: "author", content: "EventMatch" },
+      { name: "theme-color", content: "#4f3bd9" },
+      { name: "apple-mobile-web-app-title", content: "EventMatch" },
+      { name: "mobile-web-app-capable", content: "yes" },
       { property: "og:title", content: "EventMatch" },
       { property: "og:description", content: "EventMatch membantu mahasiswa menemukan seminar, workshop, lomba, organisasi, dan kegiatan kampus yang sesuai minat." },
       { property: "og:type", content: "website" },
@@ -98,6 +101,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
