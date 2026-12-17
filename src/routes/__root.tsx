@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AppFooter, AppHeader } from "@/components/app-header";
+import { Toaster } from "@/components/ui/sonner";
+import { AppStoreProvider } from "@/hooks/use-app-store";
 
 function NotFoundComponent() {
   return (
@@ -81,21 +84,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "EventMatch — Temukan kegiatan kampus sesuai minatmu" },
+      { name: "description", content: "EventMatch membantu mahasiswa menemukan seminar, workshop, lomba, organisasi, dan kegiatan kampus yang sesuai minat." },
+      { name: "author", content: "EventMatch" },
+      { property: "og:title", content: "EventMatch" },
+      { property: "og:description", content: "EventMatch membantu mahasiswa menemukan seminar, workshop, lomba, organisasi, dan kegiatan kampus yang sesuai minat." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <HeadContent />
       </head>
@@ -124,7 +132,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AppStoreProvider>
+        <div className="flex min-h-screen flex-col">
+          <AppHeader />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <AppFooter />
+        </div>
+        <Toaster position="top-center" richColors />
+      </AppStoreProvider>
     </QueryClientProvider>
   );
 }

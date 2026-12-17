@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App data (users, events, registrations) is demo data seeded from `src/data/mock.ts` and kept in the browser through `src/hooks/use-app-store.tsx`; sign-in is a demo role switch, not real accounts. Why: the user chose a demo login with mock data for a class assignment.
+- Rules that decide matching and registration live in `src/lib/event-rules.ts` with tests in `src/test/`. Why: keeps them testable apart from the pages.

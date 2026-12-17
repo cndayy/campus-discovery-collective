@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as JelajahRouteImport } from './routes/jelajah'
+import { Route as KegiatankuRouteImport } from './routes/kegiatanku'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as UntukkuRouteImport } from './routes/untukku'
+import { Route as AcaraIdRouteImport } from './routes/acara.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JelajahRoute = JelajahRouteImport.update({
+  id: '/jelajah',
+  path: '/jelajah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KegiatankuRoute = KegiatankuRouteImport.update({
+  id: '/kegiatanku',
+  path: '/kegiatanku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UntukkuRoute = UntukkuRouteImport.update({
+  id: '/untukku',
+  path: '/untukku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcaraIdRoute = AcaraIdRouteImport.update({
+  id: '/acara/$id',
+  path: '/acara/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/jelajah': typeof JelajahRoute
+  '/kegiatanku': typeof KegiatankuRoute
+  '/login': typeof LoginRoute
+  '/untukku': typeof UntukkuRoute
+  '/acara/$id': typeof AcaraIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/jelajah': typeof JelajahRoute
+  '/kegiatanku': typeof KegiatankuRoute
+  '/login': typeof LoginRoute
+  '/untukku': typeof UntukkuRoute
+  '/acara/$id': typeof AcaraIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/jelajah': typeof JelajahRoute
+  '/kegiatanku': typeof KegiatankuRoute
+  '/login': typeof LoginRoute
+  '/untukku': typeof UntukkuRoute
+  '/acara/$id': typeof AcaraIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/jelajah'
+    | '/kegiatanku'
+    | '/login'
+    | '/untukku'
+    | '/acara/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/jelajah'
+    | '/kegiatanku'
+    | '/login'
+    | '/untukku'
+    | '/acara/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/jelajah'
+    | '/kegiatanku'
+    | '/login'
+    | '/untukku'
+    | '/acara/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  JelajahRoute: typeof JelajahRoute
+  KegiatankuRoute: typeof KegiatankuRoute
+  LoginRoute: typeof LoginRoute
+  UntukkuRoute: typeof UntukkuRoute
+  AcaraIdRoute: typeof AcaraIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jelajah': {
+      id: '/jelajah'
+      path: '/jelajah'
+      fullPath: '/jelajah'
+      preLoaderRoute: typeof JelajahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kegiatanku': {
+      id: '/kegiatanku'
+      path: '/kegiatanku'
+      fullPath: '/kegiatanku'
+      preLoaderRoute: typeof KegiatankuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/untukku': {
+      id: '/untukku'
+      path: '/untukku'
+      fullPath: '/untukku'
+      preLoaderRoute: typeof UntukkuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acara/$id': {
+      id: '/acara/$id'
+      path: '/acara/$id'
+      fullPath: '/acara/$id'
+      preLoaderRoute: typeof AcaraIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  JelajahRoute: JelajahRoute,
+  KegiatankuRoute: KegiatankuRoute,
+  LoginRoute: LoginRoute,
+  UntukkuRoute: UntukkuRoute,
+  AcaraIdRoute: AcaraIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
